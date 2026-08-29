@@ -470,11 +470,11 @@ document.querySelectorAll(".rail").forEach(rail => {
   GAL[id] = { i:0, n:track.children.length, track, rail };
   if (GAL[id].n < 2) return;
 
-  let x0 = 0, y0 = 0, dx = 0, axis = null, down = false;
+  let x0 = 0, y0 = 0, dx = 0, lock = 0, axis = null, down = false;
 
   rail.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    down = true; axis = null; dx = 0; rail._dragged = false;
+    down = true; axis = null; dx = 0; lock = 0; rail._dragged = false;
     x0 = e.clientX; y0 = e.clientY;
     track.style.transition = "none";
   });
@@ -488,15 +488,15 @@ document.querySelectorAll(".rail").forEach(rail => {
       axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
       if (axis === "y") {                    // גלילה אנכית – משחררים את התמונה
         down = false; track.style.transition = "";
-        goTo(id, GAL[id].i, false);
-        return;
+        return;                               // התמונה לא זזה, אין מה להחזיר
       }
+      lock = dx;                              // מתחילים לזוז מכאן – בלי קפיצה של סף הזיהוי
       rail.setPointerCapture(e.pointerId);
     }
     const g = GAL[id], W = rail.clientWidth;
     const edge = DIR * (g.n - 1) * W;
     const lo = Math.min(0, edge), hi = Math.max(0, edge);
-    const x = Math.max(lo, Math.min(hi, DIR * g.i * W + dx));   // בלי גרירה מעבר לקצה
+    const x = Math.max(lo, Math.min(hi, DIR * g.i * W + (dx - lock)));   // בלי גרירה מעבר לקצה
     track.style.transform = `translateX(${x}px)`;
   });
 
@@ -505,9 +505,10 @@ document.querySelectorAll(".rail").forEach(rail => {
     down = false;
     track.style.transition = "";
     if (axis !== "x") return;
-    rail._dragged = Math.abs(dx) > 6;
+    const d = dx - lock;
+    rail._dragged = Math.abs(d) > 6;
     const step = Math.min(60, rail.clientWidth * 0.18);
-    goTo(id, GAL[id].i + (Math.abs(dx) > step ? (dx < 0 ? -DIR : DIR) : 0));
+    goTo(id, GAL[id].i + (Math.abs(d) > step ? (d < 0 ? -DIR : DIR) : 0));
   };
   rail.addEventListener("pointerup", finish);
   rail.addEventListener("pointercancel", finish);
