@@ -78,7 +78,7 @@ header .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
 .card.picked{border-color:var(--brand);transform:translateY(-2px)}
 
 /* ---------- גלריה ---------- */
-.gallery{position:relative;background:var(--tint,#F1ECFF);transition:background .25s ease}
+.gallery{position:relative;background:#F6F4FA}
 /* touch-action:pan-y – גלילה אנכית של הדף תמיד עובדת, גם כשהאצבע על תמונה.
    ההחלקה לצדדים מטופלת בקוד ולא בגלילה של הדפדפן. */
 .rail{overflow:hidden;touch-action:pan-y}
@@ -570,10 +570,9 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbo
 /* ---------- מצב ההזמנה ---------- */
 function render(){
   PRODUCTS.forEach(p => {
-    const s = state[p.id], [cname, chex] = COLORS[s.color];
+    const s = state[p.id], cname = COLORS[s.color][0];
     document.getElementById("q-" + p.id).textContent = s.qty;
     document.getElementById("cn-" + p.id).textContent = cname;
-    document.getElementById("gal-" + p.id).style.setProperty("--tint", chex + "22");
     document.getElementById("card-" + p.id).classList.toggle("picked", s.qty > 0);
     document.querySelectorAll(`#colors-${p.id} .sw`).forEach(sw =>
       sw.setAttribute("aria-pressed", sw.dataset.c === s.color));
