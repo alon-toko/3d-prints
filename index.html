@@ -384,7 +384,7 @@ const isLight = hex => {
 const media = p => (p.photos && p.photos.length) ? p.photos.map(src => ({img:src}))
                                                  : (p.emojis || ["📦"]).map(e => ({emoji:e}));
 const slideHTML = (m, name, cls) => m.img
-  ? `<div class="${cls}"><img src="${m.img}" alt="${name}" loading="lazy"></div>`
+  ? `<div class="${cls}"><img src="${m.img}" alt="${name}" decoding="async"></div>`
   : `<div class="${cls}">${m.emoji}</div>`;
 
 const state = {};
@@ -493,7 +493,11 @@ document.querySelectorAll(".rail").forEach(rail => {
       }
       rail.setPointerCapture(e.pointerId);
     }
-    track.style.transform = `translateX(${DIR * GAL[id].i * rail.clientWidth + dx}px)`;
+    const g = GAL[id], W = rail.clientWidth;
+    const edge = DIR * (g.n - 1) * W;
+    const lo = Math.min(0, edge), hi = Math.max(0, edge);
+    const x = Math.max(lo, Math.min(hi, DIR * g.i * W + dx));   // בלי גרירה מעבר לקצה
+    track.style.transform = `translateX(${x}px)`;
   });
 
   const finish = () => {
