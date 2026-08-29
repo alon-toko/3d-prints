@@ -84,7 +84,7 @@ header .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
 .rail{overflow:hidden;touch-action:pan-y}
 .track{display:flex;transition:transform .3s cubic-bezier(.2,.7,.3,1);will-change:transform}
 .slide{
-  flex:0 0 100%;aspect-ratio:1/1;max-height:340px;
+  flex:0 0 100%;aspect-ratio:1/1;
   display:grid;place-items:center;font-size:74px;line-height:1;cursor:zoom-in;
   user-select:none;-webkit-user-select:none
 }
@@ -573,7 +573,7 @@ function render(){
     const s = state[p.id], [cname, chex] = COLORS[s.color];
     document.getElementById("q-" + p.id).textContent = s.qty;
     document.getElementById("cn-" + p.id).textContent = cname;
-    document.getElementById("gal-" + p.id).style.setProperty("--tint", chex + "33");
+    document.getElementById("gal-" + p.id).style.setProperty("--tint", chex + "22");
     document.getElementById("card-" + p.id).classList.toggle("picked", s.qty > 0);
     document.querySelectorAll(`#colors-${p.id} .sw`).forEach(sw =>
       sw.setAttribute("aria-pressed", sw.dataset.c === s.color));
