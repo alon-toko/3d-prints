@@ -84,13 +84,15 @@ header .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
 .rail{overflow:hidden;touch-action:pan-y}
 .track{display:flex;transition:transform .3s cubic-bezier(.2,.7,.3,1);will-change:transform}
 .slide{
-  flex:0 0 100%;aspect-ratio:4/3;
+  position:relative;flex:0 0 100%;aspect-ratio:4/3;
   display:grid;place-items:center;font-size:74px;line-height:1;cursor:zoom-in;
   user-select:none;-webkit-user-select:none
 }
-/* cover – התמונה ממלאת את המסגרת הריבועית (ונחתכת מעט). התמונה המלאה נפתחת בלחיצה. */
-.slide img{height:100%;width:100%;object-fit:cover;pointer-events:none;
-  -webkit-user-drag:none;user-select:none}
+/* cover – התמונה ממלאת את המסגרת (ונחתכת מעט). התמונה המלאה נפתחת בלחיצה.
+   position:absolute – כדי שגובה התמונה לא ישפיע על גובה המסגרת, אחרת תמונה
+   לאורך מנפחת את הכרטיס והכרטיסים יוצאים בגבהים שונים. */
+.slide img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;
+  pointer-events:none;-webkit-user-drag:none;user-select:none}
 .badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--accent);color:#3B2A00;
   font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;
   box-shadow:0 2px 0 rgba(0,0,0,.12);pointer-events:none;z-index:2}
