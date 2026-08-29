@@ -189,6 +189,7 @@ details[open] summary::after{content:"－"}
 details p{margin:8px 0 0;font-size:15px;color:var(--ink-soft)}
 footer{text-align:center;padding:30px 16px 24px;color:var(--ink-soft);font-size:14px}
 footer .heart{font-size:20px}
+footer .pickup{margin:4px 0 0;font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -220,7 +221,7 @@ footer .heart{font-size:20px}
     <div class="section-title"><h2>שאלות</h2><div class="line"></div></div>
     <details><summary>כמה זמן לוקח?</summary><p>בדרך כלל 2–5 ימים, תלוי בגודל ובכמות. נעדכן אתכם בוואטסאפ.</p></details>
     <details><summary>אפשר צבע אחר?</summary><p>בטח! כתבו לנו בוואטסאפ ונבדוק מה יש לנו במלאי.</p></details>
-    <details><summary>איך מקבלים?</summary><p>איסוף עצמי, או תיאום מסירה. נסגור פרטים בהודעה.</p></details>
+    <details><summary>איך מקבלים?</summary><p>איסוף עצמי מנווה זמר, רעננה. אפשר גם לתאם מסירה – נסגור פרטים בהודעה.</p></details>
     <details><summary>איך משלמים?</summary><p>ביט או מזומן במסירה.</p></details>
   </div>
 </div>
@@ -228,6 +229,7 @@ footer .heart{font-size:20px}
 <footer>
   <div class="heart">💜</div>
   <p id="footName">הדפסות תלת מימד</p>
+  <p class="pickup">איסוף עצמי מנווה זמר, רעננה</p>
 </footer>
 
 <div class="bar" id="bar">
@@ -623,7 +625,9 @@ function waLink(items, total){
       const s = state[p.id];
       return `• ${p.name} – ${COLORS[s.color][0]} – ${s.qty} יח׳ (${money(s.qty * p.price)})`;
     }),
-    ``, `סה״כ: ${money(total)}`, ``, `השם שלי: `
+    ``, `סה״כ: ${money(total)}`,
+    ``, `איסוף עצמי מנווה זמר, רעננה`,
+    ``, `השם שלי: `
   ];
   return `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
