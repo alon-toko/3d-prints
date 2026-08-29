@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הדפסות תלת מימד</title>
+<meta name="description" content="קטלוג הדפסות תלת מימד – בוחרים צבע, בוחרים כמות, ומזמינים בוואטסאפ.">
+<meta name="theme-color" content="#7C5CFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   עיצוב – אפשר לשחק עם הצבעים כאן
+   ============================================================ */
+:root{
+  --bg:#FFF9F0;
+  --bg2:#FFFFFF;
+  --ink:#241B45;
+  --ink-soft:#6E668C;
+  --line:#EDE6F5;
+  --brand:#7C5CFF;
+  --accent:#FFC93C;
+  --shadow:0 6px 0 rgba(36,27,69,.08), 0 12px 30px rgba(36,27,69,.10);
+  --radius:22px;
+  --bar-h:76px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Heebo",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-size:17px;line-height:1.5;
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom) + 16px);
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Fredoka","Heebo",sans-serif;font-weight:600;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+
+/* ---------- כותרת עליונה ---------- */
+header{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 15% 0%, #A78BFF 0%, transparent 60%),
+    radial-gradient(120% 90% at 90% 10%, #FF7FC1 0%, transparent 55%),
+    linear-gradient(160deg,#7C5CFF 0%,#5B3FE0 100%);
+  color:#fff;padding:28px 0 40px;border-radius:0 0 34px 34px;
+  box-shadow:0 14px 34px rgba(92,63,224,.28);
+}
+header .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
+.b1{width:130px;height:130px;background:#FFC93C;top:-45px;left:-30px}
+.b2{width:90px;height:90px;background:#2FD4A8;bottom:-35px;right:12%}
+.tagline{position:relative;margin:6px 0 0;font-size:27px;font-weight:600;line-height:1.25;max-width:15ch}
+.tagline b{background:linear-gradient(transparent 62%, rgba(255,201,60,.85) 62%);border-radius:4px}
+.by{position:relative;margin:10px 0 0;font-size:14px;opacity:.85}
+
+/* ---------- איך מזמינים ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-24px auto 26px;position:relative}
+.step{background:var(--bg2);border-radius:18px;padding:14px 8px;text-align:center;
+  box-shadow:var(--shadow);border:2px solid var(--line)}
+.step .n{width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--brand);
+  color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center}
+.step span{font-size:13.5px;font-weight:500;color:var(--ink-soft);display:block;line-height:1.35}
+
+.section-title{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.section-title h2{font-size:23px;margin:0}
+.section-title .line{flex:1;height:3px;border-radius:3px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 16px)}
+
+/* ---------- רשת מוצרים ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease}
+.card.picked{border-color:var(--brand);transform:translateY(-2px)}
+
+/* ---------- גלריה ---------- */
+.gallery{position:relative;background:var(--tint,#F1ECFF);transition:background .25s ease}
+/* touch-action:pan-y – גלילה אנכית של הדף תמיד עובדת, גם כשהאצבע על תמונה.
+   ההחלקה לצדדים מטופלת בקוד ולא בגלילה של הדפדפן. */
+.rail{overflow:hidden;touch-action:pan-y}
+.track{display:flex;transition:transform .3s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.slide{
+  flex:0 0 100%;aspect-ratio:1/1;max-height:340px;
+  display:grid;place-items:center;font-size:74px;line-height:1;cursor:zoom-in;
+  user-select:none;-webkit-user-select:none
+}
+.slide img{height:100%;width:100%;object-fit:contain;padding:4px;pointer-events:none;
+  -webkit-user-drag:none;user-select:none}
+.badge{position:absolute;top:10px;inset-inline-start:10px;background:var(--accent);color:#3B2A00;
+  font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;
+  box-shadow:0 2px 0 rgba(0,0,0,.12);pointer-events:none;z-index:2}
+.count{position:absolute;top:10px;inset-inline-end:10px;background:rgba(36,27,69,.62);color:#fff;
+  font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none;z-index:2}
+.dots{position:absolute;bottom:8px;inset-inline:0;display:flex;justify-content:center;gap:6px;z-index:2;pointer-events:none}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(36,27,69,.25);transition:all .2s ease}
+.dots i.on{background:var(--brand);width:18px;border-radius:99px}
+.arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);
+  display:none;place-items:center;color:var(--ink);
+  box-shadow:0 2px 8px rgba(36,27,69,.18)
+}
+.arrow svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;
+  stroke-linecap:round;stroke-linejoin:round}
+.arrow.prev{inset-inline-start:8px}
+.arrow.next{inset-inline-end:8px}
+@media(hover:hover){.gallery:hover .arrow{display:grid}}
+
+.card-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font-size:20px}
+.desc{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.4}
+.label{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.colors{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;
+  box-shadow:0 0 0 2px var(--line);position:relative;transition:transform .12s ease}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brand);transform:scale(1.12)}
+.sw[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+  font-size:15px;font-weight:900;color:var(--chk,#fff);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.color-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+.price{font-family:"Fredoka","Heebo",sans-serif;font-size:22px;font-weight:700}
+.price small{font-size:13px;font-weight:500;color:var(--ink-soft)}
+.stepper{display:flex;align-items:center;gap:4px;background:#F6F2FF;border-radius:999px;padding:4px}
+.stepper button{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--brand);
+  font-size:22px;font-weight:900;line-height:1;display:grid;place-items:center;
+  box-shadow:0 2px 0 rgba(36,27,69,.12)}
+.stepper button:active{transform:translateY(2px);box-shadow:none}
+.stepper button:disabled{opacity:.35;box-shadow:none}
+.qty{min-width:30px;text-align:center;font-weight:900;font-size:18px}
+
+/* ---------- סרגל תחתון ---------- */
+.bar{position:fixed;bottom:0;inset-inline:0;z-index:40;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-top:2px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(130%);transition:transform .25s ease}
+.bar.show{transform:none}
+.bar-in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .sum{flex:1;min-width:0}
+.bar .sum b{display:block;font-size:19px;font-family:"Fredoka","Heebo",sans-serif}
+.bar .sum span{font-size:13px;color:var(--ink-soft)}
+.wa{background:#25D366;color:#fff;font-weight:900;font-size:17px;padding:14px 20px;border-radius:16px;
+  display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #128C4A;text-decoration:none;white-space:nowrap}
+.wa:active{transform:translateY(3px);box-shadow:0 1px 0 #128C4A}
+.wa svg{width:20px;height:20px;fill:#fff;flex:none}
+
+/* ---------- סיכום ---------- */
+.summary{background:var(--bg2);border:2px dashed var(--brand);border-radius:var(--radius);padding:16px;margin:26px 0 10px}
+.summary h3{margin:0 0 10px;font-size:20px}
+.summary ul{list-style:none;margin:0;padding:0}
+.summary li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.summary li:last-child{border:none}
+.summary .tot{display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;
+  border-top:2px solid var(--line);font-weight:900;font-size:19px}
+.empty{color:var(--ink-soft);font-size:15px;margin:0}
+.clear{margin-top:12px;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:underline}
+
+/* ---------- תצוגה מוגדלת ---------- */
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(24,18,45,.92);display:none;
+  flex-direction:column;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.lightbox.open{display:flex}
+.lb-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.lb-rail::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100vw;height:72vh;scroll-snap-align:center;display:grid;place-items:center;
+  font-size:30vw;padding:0 14px}
+.lb-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb-top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);inset-inline:0;
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff}
+.lb-title{font-weight:700;font-size:17px}
+.lb-close{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;
+  font-size:22px;font-weight:900;display:grid;place-items:center}
+.lb-dots{display:flex;justify-content:center;gap:7px;margin-top:18px}
+.lb-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.lb-dots i.on{background:#fff;width:20px;border-radius:99px}
+
+/* ---------- שאלות + פוטר ---------- */
+.faq{margin:30px 0 0}
+details{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:12px 15px;margin-bottom:10px}
+details summary{font-weight:700;cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";float:left;color:var(--brand);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{margin:8px 0 0;font-size:15px;color:var(--ink-soft)}
+footer{text-align:center;padding:30px 16px 24px;color:var(--ink-soft);font-size:14px}
+footer .heart{font-size:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <h1 class="tagline">דברים מגניבים שאנחנו <b>מדפיסים בתלת מימד</b> – בוחרים צבע וכמות, ושולחים לנו בוואטסאפ 💜</h1>
+    <p class="by" id="byLine">נעשה באהבה על ידי יעל ואלון</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="steps">
+    <div class="step"><div class="n">1</div><span>מחליקים בתמונות ובוחרים צבע</span></div>
+    <div class="step"><div class="n">2</div><span>בוחרים כמה</span></div>
+    <div class="step"><div class="n">3</div><span>שולחים בוואטסאפ</span></div>
+  </div>
+
+  <div class="section-title"><h2>הקטלוג שלנו</h2><div class="line"></div></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="summary" id="summary">
+    <h3>ההזמנה שלך 🛒</h3>
+    <div id="summaryBody"><p class="empty">עוד לא בחרת כלום – תוסיפו למעלה עם הכפתור ➕</p></div>
+  </div>
+
+  <div class="faq">
+    <div class="section-title"><h2>שאלות</h2><div class="line"></div></div>
+    <details><summary>כמה זמן לוקח?</summary><p>בדרך כלל 2–5 ימים, תלוי בגודל ובכמות. נעדכן אתכם בוואטסאפ.</p></details>
+    <details><summary>אפשר צבע אחר?</summary><p>בטח! כתבו לנו בוואטסאפ ונבדוק מה יש לנו במלאי.</p></details>
+    <details><summary>איך מקבלים?</summary><p>איסוף עצמי, או תיאום מסירה. נסגור פרטים בהודעה.</p></details>
+    <details><summary>איך משלמים?</summary><p>ביט או מזומן במסירה.</p></details>
+  </div>
+</div>
+
+<footer>
+  <div class="heart">💜</div>
+  <p id="footName">הדפסות תלת מימד</p>
+</footer>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="sum"><b id="barTotal">₪0</b><span id="barCount">0 פריטים</span></div>
+    <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.4-.1-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+      שליחה בוואטסאפ
+    </a>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-top"><div class="lb-title" id="lbTitle"></div><button class="lb-close" id="lbClose" aria-label="סגירה">×</button></div>
+  <div class="lb-rail" id="lbRail"></div>
+  <div class="lb-dots" id="lbDots"></div>
+</div>
+
+<script>
+/* ============================================================
+   ⬇️⬇️  ערכו כאן – זה כל מה שצריך לשנות  ⬇️⬇️
+   ============================================================ */
+
+const SHOP = {
+  by:     "נעשה באהבה על ידי יעל ואלון",
+  whatsapp: "972544449222",        // ← וואטסאפ: קידומת מדינה בלי + ובלי 0. לדוגמה 972541234567
+  currency: "₪"
+};
+
+/* צבעים זמינים.
+   צבע אחד:  מפתח: ["שם בעברית", "קוד צבע"]
+   דו־צבעי:  מפתח: ["שם בעברית", "צבע הגוף", "צבע ההדגשה"]  ← העיגול באתר יוצג חצי־חצי
+   רב־צבעי:  מפתח: ["שם בעברית", "צבע", "צבע", "צבע", ...]     ← העיגול יוצג כמעבר צבעים */
+const COLORS = {
+  // שילובים דו־צבעיים (לספינר)
+  blue_yellow:   ["כחול־צהוב",  "#5B5BE0", "#FFC93C"],
+  orange_yellow: ["כתום־צהוב",  "#FFB020", "#FF7A18"],
+  purple_sky:    ["סגול־תכלת",  "#8B5CF6", "#6EC7FF"],
+  lime_purple:   ["לימון־סגול", "#C6E62E", "#8B5CF6"],
+  sky_lime:      ["תכלת־ליים",  "#7FD3F5", "#A8E02A"],
+  white_yellow:  ["לבן־צהוב",   "#F4F4F4", "#FFC93C"],
+
+  // גלידה: הצבע הראשון הוא הסלסול, השני הוא הגביע
+  sky_cream:   ["תכלת", "#7FC8F0", "#E8D5A3"],
+  green_cream: ["ירוק", "#8FD09A", "#E8D5A3"],
+
+  // צבעים בודדים (למוצרים הבאים)
+  // ביצי דרקון: הצבע הראשון הוא הביצה, השני הוא הדרקון שבפנים
+  egg_sky_glow:  ["תכלת עם דרקון זוהר", "#4FB3E8", "#7CE7F5"],
+  egg_gray_glow: ["אפור עם דרקון זוהר", "#6E6E72", "#7CE7F5"],
+
+  // ביצי דרקון עם קשקשים (משי דו־גוני)
+  egg_gold:   ["כתום־זהב", "#F0A03C", "#F7D477"],
+  egg_pink:   ["ורוד",     "#F08FA0", "#E8697D"],
+  egg_purple: ["סגול",     "#B593D8", "#8E6FD0"],
+  egg_blue:   ["תכלת",     "#93BCDC", "#C2DAEA"],
+  egg_yellow: ["צהוב־תכלת","#EFD46A", "#9FC8D8"],
+
+  rainbow: ["קשת בענן", "#2FA36B", "#D8B23A", "#4FA9D8", "#8E6FD0", "#E0699B"],
+  sky:    ["תכלת",  "#7FC8F0"],
+  purple: ["סגול",  "#8B5CF6"],
+  pink:   ["ורוד",  "#FF5FA2"],
+  blue:   ["כחול",  "#3B9BFF"],
+  mint:   ["מנטה",  "#2FD4A8"],
+  yellow: ["צהוב",  "#FFC93C"],
+  orange: ["כתום",  "#FF8A3D"],
+  red:    ["אדום",  "#FF4D4D"],
+  black:  ["שחור",  "#2B2B33"],
+  white:  ["לבן",   "#F2F2F2"],
+  glow:   ["זוהר בחושך", "#B6FF7A"]
+};
+
+/* המוצרים.
+   photos: גלריה! שימו כמה תמונות שרוצים – מחליקים ביניהן באצבע.
+           דוגמה: photos: ["photos/dragon-1.jpg", "photos/dragon-2.jpg"]
+           כל עוד הרשימה ריקה, מוצגות תמונות זמניות מהאימוג'ים שב-emojis. */
+const PRODUCTS = [
+
+  { id:"fidget-gear", name:"הספינר", price:25,   // ← לעדכן מחיר
+    badge:"הכי נמכר",
+    desc:"מסתובב חלק, נעים ליד ונכנס לכיס. כל אחד בשני צבעים – בוחרים שילוב.",
+    photos:["photos/fidget-gear-1.webp","photos/fidget-gear-2.webp","photos/fidget-gear-3.webp"],
+    emojis:["🌀"],
+    colors:["blue_yellow","orange_yellow","purple_sky","lime_purple","sky_lime","white_yellow"] },
+
+  { id:"icecream", name:"הגלידה", price:35,   // ← לעדכן מחיר
+    badge:"",
+    desc:"גלידה מודפסת שלא נמסה אף פעם. יפה על מדף בחדר.",
+    photos:["photos/icecream-1.webp"],
+    emojis:["🍦"],
+    colors:["sky_cream","green_cream"] },
+
+  { id:"dragon", name:"הדרקון הקטן", price:30,   // ← לעדכן מחיר
+    badge:"",
+    desc:"דרקון קטן עם מפרקים – הזנב והגוף זזים. יושב בכף היד.",
+    photos:["photos/dragon-1.webp","photos/dragon-2.webp","photos/dragon-3.webp"],
+    emojis:["🐉"],
+    colors:["sky"] },
+
+  { id:"crystal-dragon", name:"דרקון הקריסטל", price:60,   // ← לעדכן מחיר
+    badge:"",
+    desc:"דרקון ארוך עם קשקשי קריסטל. כל חוליה זזה, אז הוא מתפתל לכל כיוון.",
+    photos:["photos/crystaldragon-1.webp","photos/crystaldragon-2.webp"],
+    emojis:["🐲"],
+    colors:["rainbow","white"] },
+
+  { id:"glow-egg", name:"ביצת הדרקון הזוהרת", price:40,   // ← לעדכן מחיר
+    badge:"זוהר בחושך",
+    desc:"ביצה שנפתחת, ובפנים תינוק דרקון ישן. בחושך הוא זוהר.",
+    photos:["photos/glowegg-1.webp","photos/glowegg-2.webp","photos/glowegg-3.webp"],
+    emojis:["🥚"],
+    colors:["egg_sky_glow","egg_gray_glow"] },
+
+  { id:"dragon-egg", name:"ביצת הדרקון", price:45,   // ← לעדכן מחיר
+    badge:"",
+    desc:"ביצה עם קשקשים שנפתחת לשניים, ובפנים מחכה תינוק דרקון.",
+    photos:["photos/dragonegg-1.webp"],
+    emojis:["🥚"],
+    colors:["egg_gold","egg_pink","egg_purple","egg_blue","egg_yellow"] },
+
+  /* ---- תבנית למוצר חדש: מעתיקים, מוחקים את סימני ההערה, ומשנים ----
+  { id:"שם-באנגלית", name:"השם בעברית", price:30,
+    badge:"",                                  // "חדש" / "הכי נמכר" / ריק
+    desc:"תיאור קצר וכיפי.",
+    photos:["photos/xxx-1.jpg","photos/xxx-2.jpg"],
+    emojis:["📦"],                             // מוצג רק אם אין תמונות
+    colors:["purple","pink","blue"] },
+  ------------------------------------------------------------------ */
+
+];
+
+/* ============================================================
+   ⬆️⬆️  עד כאן העריכה – מכאן זה הקוד  ⬆️⬆️
+   ============================================================ */
+
+const money = n => SHOP.currency + n.toLocaleString("he-IL");
+// עיגול הצבע: צבע אחד = מלא, שניים = חצי-חצי, שלושה ומעלה = מעבר צבעים
+const swatchBG = c => {
+  const hexes = COLORS[c].slice(1);
+  if (hexes.length === 1) return hexes[0];
+  if (hexes.length === 2) return `linear-gradient(135deg, ${hexes[0]} 0 50%, ${hexes[1]} 50% 100%)`;
+  return `linear-gradient(135deg, ${hexes.join(", ")})`;
+};
+const isLight = hex => {
+  const n = parseInt(hex.slice(1), 16);
+  return (0.299*(n>>16) + 0.587*((n>>8)&255) + 0.114*(n&255)) > 165;
+};
+const media = p => (p.photos && p.photos.length) ? p.photos.map(src => ({img:src}))
+                                                 : (p.emojis || ["📦"]).map(e => ({emoji:e}));
+const slideHTML = (m, name, cls) => m.img
+  ? `<div class="${cls}"><img src="${m.img}" alt="${name}" loading="lazy"></div>`
+  : `<div class="${cls}">${m.emoji}</div>`;
+
+const state = {};
+PRODUCTS.forEach(p => state[p.id] = { qty:0, color:p.colors[0] });
+
+byLine.textContent = SHOP.by;
+
+/* ---------- בניית הכרטיסים ---------- */
+const grid = document.getElementById("grid");
+grid.innerHTML = PRODUCTS.map(p => {
+  const ms = media(p);
+  return `
+  <article class="card" id="card-${p.id}">
+    <div class="gallery" id="gal-${p.id}">
+      ${p.badge ? `<div class="badge">${p.badge}</div>` : ``}
+      ${ms.length > 1 ? `<div class="count" id="cnt-${p.id}">1/${ms.length}</div>` : ``}
+      <div class="rail" data-rail="${p.id}">
+        <div class="track">${ms.map(m => slideHTML(m, p.name, "slide")).join("")}</div>
+      </div>
+      ${ms.length > 1 ? `
+        <button class="arrow prev" data-nav="${p.id}" data-dir="-1" aria-label="הקודם">
+          <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="arrow next" data-nav="${p.id}" data-dir="1" aria-label="הבא">
+          <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="dots" id="dots-${p.id}">${ms.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("")}</div>` : ``}
+    </div>
+    <div class="card-body">
+      <h3>${p.name}</h3>
+      <p class="desc">${p.desc}</p>
+      <div>
+        <div class="label">בחרו צבע: <span class="color-name" id="cn-${p.id}"></span></div>
+        <div class="colors" id="colors-${p.id}">
+          ${p.colors.map(c => `
+            <button class="sw" data-p="${p.id}" data-c="${c}" title="${COLORS[c][0]}" aria-label="${COLORS[c][0]}"
+                    style="background:${swatchBG(c)};--chk:${isLight(COLORS[c][1])?'#2B2B33':'#fff'}"></button>`).join("")}
+        </div>
+      </div>
+      <div class="foot">
+        <div class="price">${money(p.price)} <small>ליחידה</small></div>
+        <div class="stepper">
+          <button data-p="${p.id}" data-d="-1" aria-label="פחות">−</button>
+          <span class="qty" id="q-${p.id}">0</span>
+          <button data-p="${p.id}" data-d="1" aria-label="עוד">+</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}).join("");
+
+/* ---------- גלריה: נקודות, חצים, הגדלה ---------- */
+const railIndex = rail => {
+  const w = rail.clientWidth || 1;
+  return Math.round(Math.abs(rail.scrollLeft) / w);
+};
+// דפדפנים שונים מודדים גלילה ב-RTL אחרת – בדיקה חד־פעמית
+const RTLSIGN = (() => {
+  const d = document.createElement("div");
+  d.dir = "rtl";
+  d.style.cssText = "position:absolute;top:-9999px;width:50px;overflow:auto;visibility:hidden";
+  d.innerHTML = '<div style="width:200px;height:1px"></div>';
+  document.body.appendChild(d);
+  d.scrollLeft = 1;
+  const sign = d.scrollLeft <= 0 ? -1 : 1;
+  d.remove();
+  return sign;
+})();
+const DIR = getComputedStyle(document.documentElement).direction === "rtl" ? 1 : -1;
+const GAL = {};   // מצב הגלריה של כל מוצר
+
+function goTo(id, i, animate = true){
+  const g = GAL[id];
+  g.i = Math.max(0, Math.min(g.n - 1, i));
+  g.track.style.transition = animate ? "" : "none";
+  g.track.style.transform = `translateX(${DIR * g.i * g.rail.clientWidth}px)`;
+  const dots = document.getElementById("dots-" + id);
+  if (dots) [...dots.children].forEach((d,k) => d.classList.toggle("on", k === g.i));
+  const cnt = document.getElementById("cnt-" + id);
+  if (cnt) cnt.textContent = (g.i + 1) + "/" + g.n;
+}
+
+document.querySelectorAll(".rail").forEach(rail => {
+  const id = rail.dataset.rail, track = rail.querySelector(".track");
+  GAL[id] = { i:0, n:track.children.length, track, rail };
+  if (GAL[id].n < 2) return;
+
+  let x0 = 0, y0 = 0, dx = 0, axis = null, down = false;
+
+  rail.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    down = true; axis = null; dx = 0; rail._dragged = false;
+    x0 = e.clientX; y0 = e.clientY;
+    track.style.transition = "none";
+  });
+
+  rail.addEventListener("pointermove", e => {
+    if (!down) return;
+    dx = e.clientX - x0;
+    const dy = e.clientY - y0;
+    if (!axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (axis === "y") {                    // גלילה אנכית – משחררים את התמונה
+        down = false; track.style.transition = "";
+        goTo(id, GAL[id].i, false);
+        return;
+      }
+      rail.setPointerCapture(e.pointerId);
+    }
+    track.style.transform = `translateX(${DIR * GAL[id].i * rail.clientWidth + dx}px)`;
+  });
+
+  const finish = () => {
+    if (!down) return;
+    down = false;
+    track.style.transition = "";
+    if (axis !== "x") return;
+    rail._dragged = Math.abs(dx) > 6;
+    const step = Math.min(60, rail.clientWidth * 0.18);
+    goTo(id, GAL[id].i + (Math.abs(dx) > step ? (dx < 0 ? -DIR : DIR) : 0));
+  };
+  rail.addEventListener("pointerup", finish);
+  rail.addEventListener("pointercancel", finish);
+
+  goTo(id, 0, false);
+});
+
+// שמירה על המיקום כשמסובבים את הטלפון או משנים גודל חלון
+addEventListener("resize", () => Object.keys(GAL).forEach(id => goTo(id, GAL[id].i, false)));
+
+grid.addEventListener("click", e => {
+  const nav = e.target.closest("[data-nav]");
+  if (nav) {                                  // חצים (במחשב)
+    const id = nav.dataset.nav;
+    goTo(id, GAL[id].i + Number(nav.dataset.dir));
+    return;
+  }
+  const slide = e.target.closest(".slide");
+  if (slide) {                                // פתיחת תצוגה מוגדלת
+    const r = slide.closest(".rail");
+    if (r && r._dragged) { r._dragged = false; return; }   // סוף החלקה – לא פתיחה
+    const card = slide.closest(".card");
+    const p = PRODUCTS.find(x => "card-" + x.id === card.id);
+    openLightbox(p, [...slide.parentNode.children].indexOf(slide));
+    return;
+  }
+  const b = e.target.closest("button");
+  if (!b || !b.dataset.p) return;
+  const id = b.dataset.p;
+  if (b.dataset.c) state[id].color = b.dataset.c;
+  else if (b.dataset.d) state[id].qty = Math.max(0, Math.min(99, state[id].qty + Number(b.dataset.d)));
+  render();
+});
+
+/* ---------- תצוגה מוגדלת ---------- */
+const lb = document.getElementById("lightbox"),
+      lbRail = document.getElementById("lbRail"),
+      lbDots = document.getElementById("lbDots");
+
+function openLightbox(p, start){
+  const ms = media(p);
+  document.getElementById("lbTitle").textContent = p.name;
+  lbRail.innerHTML = ms.map(m => slideHTML(m, p.name, "lb-slide")).join("");
+  lbDots.innerHTML = ms.length > 1 ? ms.map((_,i)=>`<i class="${i===start?'on':''}"></i>`).join("") : "";
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  lbRail.style.scrollBehavior = "auto";
+  requestAnimationFrame(() => {
+    lbRail.scrollLeft = RTLSIGN * start * lbRail.clientWidth;
+    lbRail.style.scrollBehavior = "smooth";
+  });
+}
+function closeLightbox(){
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+}
+lbRail.addEventListener("scroll", () => {
+  const i = railIndex(lbRail);
+  [...lbDots.children].forEach((d,k) => d.classList.toggle("on", k === i));
+}, {passive:true});
+document.getElementById("lbClose").onclick = closeLightbox;
+lb.addEventListener("click", e => { if (e.target === lb || e.target === lbRail) closeLightbox(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+/* ---------- מצב ההזמנה ---------- */
+function render(){
+  PRODUCTS.forEach(p => {
+    const s = state[p.id], [cname, chex] = COLORS[s.color];
+    document.getElementById("q-" + p.id).textContent = s.qty;
+    document.getElementById("cn-" + p.id).textContent = cname;
+    document.getElementById("gal-" + p.id).style.setProperty("--tint", chex + "33");
+    document.getElementById("card-" + p.id).classList.toggle("picked", s.qty > 0);
+    document.querySelectorAll(`#colors-${p.id} .sw`).forEach(sw =>
+      sw.setAttribute("aria-pressed", sw.dataset.c === s.color));
+    document.querySelectorAll(`.stepper button[data-p="${p.id}"][data-d="-1"]`)
+      .forEach(btn => btn.disabled = s.qty === 0);
+  });
+
+  const items = PRODUCTS.filter(p => state[p.id].qty > 0);
+  const count = items.reduce((n,p) => n + state[p.id].qty, 0);
+  const total = items.reduce((n,p) => n + state[p.id].qty * p.price, 0);
+
+  const body = document.getElementById("summaryBody");
+  if (!items.length) {
+    body.innerHTML = `<p class="empty">עוד לא בחרת כלום – תוסיפו למעלה עם הכפתור ➕</p>`;
+  } else {
+    body.innerHTML = `
+      <ul>${items.map(p => {
+        const s = state[p.id];
+        return `<li><span>${(p.emojis && p.emojis[0]) || "📦"} ${p.name} · ${COLORS[s.color][0]} · ${s.qty} יח׳</span>
+                    <b>${money(s.qty * p.price)}</b></li>`;
+      }).join("")}</ul>
+      <div class="tot"><span>סה״כ</span><span>${money(total)}</span></div>
+      <button class="clear" id="clearBtn">ניקוי ההזמנה</button>`;
+    document.getElementById("clearBtn").onclick = () => {
+      PRODUCTS.forEach(p => state[p.id].qty = 0); render();
+      document.getElementById("summary").scrollIntoView({behavior:"smooth", block:"center"});
+    };
+  }
+
+  document.getElementById("bar").classList.toggle("show", count > 0);
+  document.getElementById("barTotal").textContent = money(total);
+  document.getElementById("barCount").textContent = count === 1 ? "פריט אחד" : count + " פריטים";
+  document.getElementById("waBtn").href = waLink(items, total);
+}
+
+function waLink(items, total){
+  const lines = [
+    `היי! ראיתי את הקטלוג ואשמח להזמין:`, ``,
+    ...items.map(p => {
+      const s = state[p.id];
+      return `• ${p.name} – ${COLORS[s.color][0]} – ${s.qty} יח׳ (${money(s.qty * p.price)})`;
+    }),
+    ``, `סה״כ: ${money(total)}`, ``, `השם שלי: `
+  ];
+  return `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
+render();
+</script>
+</body>
+</html>
