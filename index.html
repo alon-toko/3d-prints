@@ -120,8 +120,8 @@ header .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
 .picker{display:flex;flex-direction:column;gap:9px}
 .combo-row{display:flex;align-items:center;gap:8px}
 .combo{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);flex:none}
-.colors{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;
+.colors{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:32px;height:32px;border-radius:50%;border:3px solid #fff;
   box-shadow:0 0 0 2px var(--line);position:relative;transition:transform .12s ease}
 .sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brand);transform:scale(1.12)}
 .sw[aria-pressed="true"]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
@@ -267,41 +267,36 @@ const SHOP = {
    דו־צבעי:  מפתח: ["שם בעברית", "צבע הגוף", "צבע ההדגשה"]  ← העיגול באתר יוצג חצי־חצי
    רב־צבעי:  מפתח: ["שם בעברית", "צבע", "צבע", "צבע", ...]     ← העיגול יוצג כמעבר צבעים */
 const COLORS = {
-  // כחולים
-  blue:        ["כחול",        "#1E8AD6"],
-  royal_blue:  ["כחול רויאל",  "#3B4CD4"],
-  sky:         ["תכלת",        "#4FA3CE"],
-  gray_blue:   ["אפור־כחול",   "#7E8DAC"],
+  blue:      ["כחול",     "#1E8AD6"],
+  sky:       ["תכלת",     "#4FA3CE"],
+  turquoise: ["טורקיז",   "#4FA8A8"],
+  lime:      ["ליים",     "#A9D842"],
+  gold:      ["זהב",      "#C9A227"],
+  orange:    ["כתום",     "#F09E21"],
+  cream:     ["שמנת",     "#F0E4BC"],
+  lilac:     ["לילך",     "#A8708F"],
+  black:     ["שחור",     "#2B2B33"],
 
-  // ירוקים
-  turquoise:   ["טורקיז",      "#4FA8A8"],
-  lime:        ["ליים",        "#A9D842"],
+  // מיוחדים – לא מופיעים בכל המוצרים
+  glow:      ["זוהר בחושך", "#E9F1D9"],
+  rainbow:   ["קשת בענן", "#2FA36B", "#D8B23A", "#4FA9D8", "#8E6FD0", "#E0699B"],
+
+  /* יש לנו במלאי גם את אלה – אם רוצים להחזיר אחד, מוחקים את סימני ההערה
+     ומוסיפים את המפתח לרשימת ALL_COLORS שלמטה:
+  royal_blue:  ["כחול רויאל",  "#3B4CD4"],
+  gray_blue:   ["אפור־כחול",   "#7E8DAC"],
   sage:        ["ירוק מרווה",  "#9CC06A"],
   silver_mint: ["כסף־ירקרק",   "#9FB89C"],
-
-  // חמים
-  orange:      ["כתום",        "#F09E21"],
-  gold:        ["זהב",         "#C9A227"],
   mustard:     ["חרדל",        "#B5A52C"],
-  cream:       ["שמנת",        "#F0E4BC"],
-
-  // ורודים וסגולים
   dusty_rose:  ["ורוד עתיק",   "#B58389"],
-  lilac:       ["לילך",        "#A8708F"],
-
-  // מיוחדים
-  black:       ["שחור",        "#2B2B33"],
-  glow:        ["זוהר בחושך",  "#E9F1D9"],
   clear:       ["שקוף",        "#DDE5E1"],
   clear_blue:  ["שקוף כחול",   "#A9DCF0"],
   clear_green: ["שקוף ירוק",   "#AFCFB6"],
-
-  // רב־גוני – רק לדרקון הקריסטל ולביצת הדרקון
-  rainbow:     ["קשת בענן", "#2FA36B", "#D8B23A", "#4FA9D8", "#8E6FD0", "#E0699B"]
+  ------------------------------------------------------------------ */
 };
 
-// כל המוצרים מוצעים בכל הצבעים שיש לנו במלאי
-const ALL_COLORS = Object.keys(COLORS).filter(c => c !== "rainbow");
+// הצבעים שמוצגים בכל המוצרים – שורה אחת, בלי להציף בבחירה
+const ALL_COLORS   = ["blue","sky","turquoise","lime","gold","orange","cream","lilac","black"];
 const WITH_RAINBOW = ["rainbow", ...ALL_COLORS];
 
 /* המוצרים.
@@ -347,7 +342,7 @@ const PRODUCTS = [
     desc:"ביצה שנפתחת, ובתוכה יש דרקון קטן ישן שזוהר בחושך.",
     photos:["photos/glowegg-1.webp","photos/glowegg-2.webp","photos/glowegg-3.webp"],
     emojis:["🥚"],
-    colors:ALL_COLORS },
+    colors:["glow"] },
 
   { id:"dragon-egg", name:"ביצת דרקון", price:15,
     badge:"",
